@@ -57,8 +57,8 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div
-          className={`glass rounded-2xl flex items-center justify-between px-5 md:px-6 transition-all duration-500 ${
-            scrolled ? "py-2.5 shadow-glass" : "py-3.5"
+          className={`nav-liquid flex items-center justify-between px-5 md:px-6 transition-all duration-500 ${
+            scrolled ? "nav-liquid-scrolled py-2.5" : "py-3.5"
           }`}
         >
           <Magnetic
