@@ -27,6 +27,7 @@ export default function Navbar() {
       },
       { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
     );
+
     sections.forEach((s) => observer.observe(s));
 
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,11 +42,18 @@ export default function Navbar() {
   const scrollTo = (id) => {
     setMenuOpen(false);
     const el = document.getElementById(id);
+
     if (!el) return;
+
     if (window.__lenis) {
-      window.__lenis.scrollTo(el, { offset: -80, duration: 1.2 });
+      window.__lenis.scrollTo(el, {
+        offset: -80,
+        duration: 1.2,
+      });
     } else {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView({
+        behavior: "smooth",
+      });
     }
   };
 
@@ -57,9 +65,15 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div
-          className={`nav-liquid flex items-center justify-between px-5 md:px-6 transition-all duration-500 ${
-            scrolled ? "nav-liquid-scrolled py-2.5" : "py-3.5"
-          }`}
+          className={`rounded-2xl flex items-center justify-between px-5 md:px-6 transition-all duration-500
+            bg-white/[0.04]
+            border border-white/10
+            backdrop-blur-xl
+            ${
+              scrolled
+                ? "py-2.5 bg-white/[0.06] border-white/15 shadow-[0_16px_42px_rgba(0,0,0,0.28)]"
+                : "py-3.5"
+            }`}
         >
           <Magnetic
             as="button"
@@ -84,7 +98,11 @@ export default function Navbar() {
                   <motion.span
                     layoutId="nav-active"
                     className="absolute inset-0 rounded-full bg-white/[0.08] border border-white/10"
-                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 350,
+                      damping: 30,
+                    }}
                   />
                 )}
                 <span className="relative">{link.label}</span>
@@ -96,7 +114,7 @@ export default function Navbar() {
             as="button"
             strength={0.3}
             onClick={() => scrollTo("contact")}
-            className="hidden md:inline-flex items-center rounded-full glass-strong px-5 py-2 text-sm text-white hover:bg-white/[0.12] transition-colors duration-300"
+            className="hidden md:inline-flex items-center rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl px-5 py-2 text-sm text-white hover:bg-white/[0.12] transition-colors duration-300"
           >
             Let&apos;s Talk
           </Magnetic>
@@ -118,16 +136,21 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            transition={{
+              duration: 0.3,
+              ease: [0.16, 1, 0.3, 1],
+            }}
             className="md:hidden mx-5 mt-2"
           >
-            <div className="glass-strong rounded-2xl p-3 flex flex-col gap-1">
+            <div className="rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl p-3 flex flex-col gap-1">
               {LINKS.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
                   className={`text-left px-4 py-3 rounded-xl text-sm transition-colors ${
-                    active === link.id ? "bg-white/10 text-white" : "text-fog-300"
+                    active === link.id
+                      ? "bg-white/10 text-white"
+                      : "text-fog-300"
                   }`}
                 >
                   {link.label}
