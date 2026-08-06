@@ -2,13 +2,12 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Magnetic from "./Magnetic.jsx";
-import useScrollProgress from "../hooks/useScrollProgress.js";
 
 const LINKS = [
   { id: "about", label: "About" },
-  { id: "stats", label: "Stats" },
-  { id: "showreel", label: "Selected Work" },
-  { id: "timeline", label: "Process" },
+  { id: "achievements", label: "Achievements" },
+  { id: "showreel", label: "Showreel" },
+  { id: "process", label: "Process" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -16,10 +15,10 @@ export default function Navbar() {
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const progress = useScrollProgress();
 
   useEffect(() => {
     const sections = LINKS.map((l) => document.getElementById(l.id)).filter(Boolean);
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -30,7 +29,7 @@ export default function Navbar() {
     );
     sections.forEach((s) => observer.observe(s));
 
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
@@ -43,29 +42,34 @@ export default function Navbar() {
     setMenuOpen(false);
     const el = document.getElementById(id);
     if (!el) return;
-    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -70, duration: 1.2 });
-    else el.scrollIntoView({ behavior: "smooth" });
+    if (window.__lenis) {
+      window.__lenis.scrollTo(el, { offset: -80, duration: 1.2 });
+    } else {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
-      {/* 1px scroll progress bar */}
-      <motion.div
-        className="h-px bg-white/70 origin-left"
-        style={{ scaleX: progress }}
-      />
-
-      <div className={`nav-liquid transition-all duration-500 ${scrolled ? "nav-liquid-scrolled" : ""}`}>
-        <div className="px-5 md:px-8 flex items-center justify-between py-4">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled ? "pt-3" : "pt-6"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <div
+          className={`glass rounded-2xl flex items-center justify-between px-5 md:px-6 transition-all duration-500 ${
+            scrolled ? "py-2.5 shadow-glass" : "py-3.5"
+          }`}
+        >
           <Magnetic
             as="button"
-            strength={0.2}
-            onClick={() => scrollTo("hero")}
+            strength={0.25}
             className="font-display text-sm tracking-tight text-white"
+            onClick={() => scrollTo("hero")}
             aria-label="Back to top"
           >
-            <span className="font-semibold">SOLE</span>
-            <span className="text-fog-500 font-normal"> VERSE</span>
+            <span className="font-semibold">Sole</span>
+            <span className="text-fog-300 font-normal"> Verse</span>
           </Magnetic>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
@@ -74,12 +78,12 @@ export default function Navbar() {
                 key={link.id}
                 data-cursor="hover"
                 onClick={() => scrollTo(link.id)}
-                className="relative px-4 py-2 text-xs tracking-wide uppercase text-fog-500 hover:text-white transition-colors duration-300"
+                className="relative px-4 py-2 text-sm text-fog-300 hover:text-white transition-colors duration-300"
               >
                 {active === link.id && (
                   <motion.span
-                    layoutId="nav-underline"
-                    className="absolute left-4 right-4 -bottom-0.5 h-px bg-white"
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-full bg-white/[0.08] border border-white/10"
                     transition={{ type: "spring", stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -90,11 +94,11 @@ export default function Navbar() {
 
           <Magnetic
             as="button"
-            strength={0.25}
+            strength={0.3}
             onClick={() => scrollTo("contact")}
-            className="hidden md:inline-flex items-center rounded-full border border-white/20 px-5 py-2 text-xs uppercase tracking-wide text-white hover:bg-white hover:text-ink-950 transition-colors duration-300"
+            className="hidden md:inline-flex items-center rounded-full glass-strong px-5 py-2 text-sm text-white hover:bg-white/[0.12] transition-colors duration-300"
           >
-            Contact
+            Let&apos;s Talk
           </Magnetic>
 
           <button
@@ -115,15 +119,15 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden mx-5 mt-1"
+            className="md:hidden mx-5 mt-2"
           >
-            <div className="glass rounded-2xl p-3 flex flex-col gap-1">
+            <div className="glass-strong rounded-2xl p-3 flex flex-col gap-1">
               {LINKS.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className={`text-left px-4 py-3 rounded-xl text-sm uppercase tracking-wide transition-colors ${
-                    active === link.id ? "bg-white/10 text-white" : "text-fog-500"
+                  className={`text-left px-4 py-3 rounded-xl text-sm transition-colors ${
+                    active === link.id ? "bg-white/10 text-white" : "text-fog-300"
                   }`}
                 >
                   {link.label}
