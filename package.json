@@ -1,8 +1,20 @@
 {
   "name": "sole-verse-editorial",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
+  "description": "",
+  "homepage": "https://github.com/rexoae07/sole-portfolio#readme",
+  "bugs": {
+    "url": "https://github.com/rexoae07/sole-portfolio/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rexoae07/sole-portfolio.git"
+  },
+  "license": "ISC",
+  "author": "",
   "type": "module",
+  "main": "postcss.config.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
